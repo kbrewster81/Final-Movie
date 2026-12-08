@@ -9,9 +9,7 @@ function Home() {
 
   useEffect(() => {
     axios
-      .get(
-        "OMDb API: http://www.omdbapi.com/?i=tt3896198&apikey=cc724532",
-      )
+      .get(`http://www.omdbapi.com/?i=${imdbID}&apikey=cc724532`)
       .then((res) => setMovies(res.data.results))
       .catch((err) => console.error(err));
   }, []);
@@ -19,7 +17,6 @@ function Home() {
   const handleMovieClick = (id) => {
     navigate(`/movie/${id}`);
   };
-  
 
   return (
     <header>

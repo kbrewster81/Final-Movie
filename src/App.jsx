@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Movies from "./Movies";
 import HomePage from "./Pages/HomePage.jsx";
-import MovieDetail from "./Pages/MovieDetail";
+import MovieDetail from "./components/ui/MovieDetail.jsx";
 
 function App() {
   return (

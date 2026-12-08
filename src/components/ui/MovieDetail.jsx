@@ -9,7 +9,7 @@ const MovieDetail = () => {
   const [movie, setMovie] = useState(null);
 
   useEffect(() => {
-    const url = `https://www.omdbapi.com/?apikey=cc724532&i=${id}`;
+    const url = `https://www.omdbapi.com/?i=${id}&apikey=cc724532`;
 
     console.log("Request URL:", url);
 

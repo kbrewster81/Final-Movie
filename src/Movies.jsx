@@ -32,6 +32,18 @@ const Movies = () => {
     setMovies(sortedMovies);
   }
 
+  const sortMovies = () => {
+    const sortedMovies = [...movies];
+
+    if (sort === "A_TO_Z") {
+      sortedMovies.sort((a, b) => a.Title.localeCompare(b.Title));
+    } else if (sort === "Z_TO_A") {
+      sortedMovies.sort((a, b) => b.Title.localeCompare(a.Title));
+    }
+
+    setMovies(sortedMovies);
+  };
+
   async function searchMovies() {
     const searchInput = document.querySelector(".input__search");
     const searchTerm = searchInput.value.trim();
@@ -40,7 +52,7 @@ const Movies = () => {
 
     try {
       const response = await fetch(
-        `https://www.omdbapi.com/?apikey=cc724532&s=${searchTerm}`,
+        `https://www.omdbapi.com/?i=${imdbID}&apikey==${searchTerm}`,
       );
 
       const data = await response.json();
@@ -147,6 +159,8 @@ const Movies = () => {
                   <option value="SORT">Sort</option>
                   <option value="LOW_TO_HIGH">Year, Low to High</option>
                   <option value="HIGH_TO_LOW">Year, High to Low</option>
+                  <option value="A_TO_Z">Title, A to Z</option>
+                  <option value="Z_TO_A">Title, Z to A</option>
                 </select>
                 <h3 className="Featured Movies">
                   Featured <span className="red">Movies</span>
