@@ -7,13 +7,6 @@ function Home() {
   const [movies, setMovies] = useState([]);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    axios
-      .get(`http://www.omdbapi.com/?i=${imdbID}&apikey=cc724532`)
-      .then((res) => setMovies(res.data.results))
-      .catch((err) => console.error(err));
-  }, []);
-
   const handleMovieClick = (id) => {
     navigate(`/movie/${id}`);
   };

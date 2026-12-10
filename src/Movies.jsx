@@ -52,7 +52,7 @@ const Movies = () => {
 
     try {
       const response = await fetch(
-        `https://www.omdbapi.com/?i=${imdbID}&apikey==${searchTerm}`,
+        `https://www.omdbapi.com/?s=${searchTerm}&apikey=cc724532`,
       );
 
       const data = await response.json();
@@ -180,7 +180,7 @@ const Movies = () => {
                         alt={movie.Title}
                       />
                     </figure>
-                    <div class="movie__info">
+                    <div className="movie__info">
                       <div className="movie__description">
                         <h1>{movie.Title}</h1>
                         <p>{movie.Year}</p>
@@ -188,30 +188,12 @@ const Movies = () => {
                     </div>
                   </Link>
                 ))}
-                ;
               </div>
             </div>
           </div>
         </section>
       </main>
-      <footer>
-        <div className="container">
-          <div className="row row__column">
-            <div className="footer__list">
-              <a href="#" className="footer__link">
-                Home
-              </a>
-              <a href="#features" className="footer__link">
-                Contact
-              </a>
-              <a className="footer__link no-cursor">Movies</a>
-            </div>
-            <div className="footer__copyright">
-              Copyright &copy; 2026 Movies
-            </div>
-          </div>
-        </div>
-      </footer>
+      
     </>
   );
 };

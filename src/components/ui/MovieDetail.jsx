@@ -62,7 +62,8 @@ const MovieDetail = () => {
               <strong>Rating:</strong> {movie.imdbRating}
             </p>
             <p className="movie__detail">
-              <strong>Plot:</strong>{movie.Plot}
+              <strong>Plot:</strong>
+              {movie.Plot}
             </p>
           </div>
         </div>
