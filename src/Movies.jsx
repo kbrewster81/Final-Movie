@@ -14,6 +14,11 @@ const Movies = ({ movies, setMovies }) => {
     } else if (filter === "HIGH_TO_LOW") {
       sortedMovies.sort((a, b) => Number(b.Year) - Number(a.Year));
     }
+     else if (filter === "A_TO_Z") {
+      sortedMovies.sort((a, b) => a.Title.localeCompare(b.Title));
+    } else if (filter === "Z_TO_A") {
+      sortedMovies.sort((a, b) => b.Title.localeCompare(a.Title));
+    }
 
     setMovies(sortedMovies);
   }
