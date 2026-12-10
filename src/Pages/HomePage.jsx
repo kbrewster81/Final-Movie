@@ -1,13 +1,7 @@
-import Home from "./Home";
-import Movies from "../Movies";
+import Layout from "../components/Layout";
 
-const HomePage = () => {
-  return (
-    <div>
-      <Home />
-      <Movies />
-    </div>
-  );
-};
+function HomePage() {
+  return <Layout />;
+}
 
 export default HomePage;

@@ -1,24 +1,10 @@
 import { useEffect, useState } from "react";
-import terminator1 from "./assets/The Terminator.jpg";
-import terminator2 from "./assets/Terminator-2.jpg";
-import terminator3 from "./assets/Terminator-3.jpg";
-import terminator4 from "./assets/Terminator-Salvation.jpg";
-import terminator5 from "./assets/Terminator-Genisys.jpg";
-import terminator6 from "./assets/Terminator Dark Fate.jpg";
-import movieReel from "./assets/movie-reel.jpg";
 import Home from "./Pages/Home";
 import MovieList from "./Pages/MovieList";
 import { Link } from "react-router-dom";
+import Nav from "./components/Nav";
 
-const Movies = () => {
-  const [movies, setMovies] = useState([]);
-  useEffect(() => {
-    getMovies().then((data) => {
-      console.log(data);
-      setMovies(data);
-    });
-  }, []);
-
+const Movies = ({ movies, setMovies }) => {
   function filterMovies(event) {
     const filter = event.target.value;
     const sortedMovies = [...movies];
@@ -44,86 +30,6 @@ const Movies = () => {
     setMovies(sortedMovies);
   };
 
-  async function searchMovies() {
-    const searchInput = document.querySelector(".input__search");
-    const searchTerm = searchInput.value.trim();
-
-    if (!searchTerm) return;
-
-    try {
-      const response = await fetch(
-        `https://www.omdbapi.com/?s=${searchTerm}&apikey=cc724532`,
-      );
-
-      const data = await response.json();
-
-      setMovies(data.Search || []);
-    } catch (error) {
-      document.querySelector(".movies").innerHTML =
-        `<p>Something went wrong. Please try again.</p>`;
-    }
-  }
-
-  const searchButton = document.querySelector(".btn__search");
-
-  if (searchButton) {
-    searchButton.addEventListener("click", searchMovies);
-  }
-
-  const searchInput = document.querySelector(".input__search");
-
-  if (searchInput) {
-    searchInput.addEventListener("keydown", (event) => {
-      if (event.key === "Enter") {
-        searchMovies();
-      }
-    });
-  }
-
-  function getMovies() {
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        resolve([
-          {
-            imdbID: "tt0088247",
-            Title: "The Terminator",
-            Poster: terminator1,
-            Year: 1984,
-          },
-          {
-            imdbID: "tt0103064",
-            Title: "Terminator 2: Judgment Day",
-            Poster: terminator2,
-            Year: 1991,
-          },
-          {
-            imdbID: "tt0181852",
-            Title: "Terminator 3: Rise of the Machines",
-            Poster: terminator3,
-            Year: 2003,
-          },
-          {
-            imdbID: "tt0438488",
-            Title: "Terminator Salvation",
-            Poster: terminator4,
-            Year: 2009,
-          },
-          {
-            imdbID: "tt1340138",
-            Title: "Terminator Genisys",
-            Poster: terminator5,
-            Year: 2015,
-          },
-          {
-            imdbID: "tt6450804",
-            Title: "Terminator: Dark Fate",
-            Poster: terminator6,
-            Year: 2019,
-          },
-        ]);
-      });
-    });
-  }
   return (
     <>
       <nav>
@@ -193,7 +99,6 @@ const Movies = () => {
           </div>
         </section>
       </main>
-      
     </>
   );
 };

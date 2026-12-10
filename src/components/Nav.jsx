@@ -1,15 +1,24 @@
-import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import axios from "axios";
 import movieReel from "../assets/movie-reel.jpg";
 
-function Nav() {
-  const [movies, setMovies] = useState([]);
-  const navigate = useNavigate();
+function Nav({ setMovies }) {
+  async function searchMovies() {
+    const searchInput = document.querySelector(".input__search");
+    const searchTerm = searchInput.value.trim();
 
-  const handleMovieClick = (id) => {
-    navigate(`/movie/${id}`);
-  };
+    if (!searchTerm) return;
+
+    try {
+      const response = await fetch(
+        `https://www.omdbapi.com/?s=${searchTerm}&apikey=cc724532`,
+      );
+
+      const data = await response.json();
+      console.log(data.Search);
+      setMovies(data.Search || []);
+    } catch (error) {
+      console.error("Error searching movies:", error);
+    }
+  }
 
   return (
     <header>
@@ -27,7 +36,7 @@ function Nav() {
             type="text"
             placeholder="Search for a movie"
           />
-          <button className="btn__search">
+          <button className="btn__search" onClick={searchMovies}>
             <i className="fas fa-search"></i>
           </button>
         </div>
