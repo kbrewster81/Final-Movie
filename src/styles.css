@@ -885,8 +885,19 @@ SMALL SMARTPHONES
   .nav__links {
     display: flex;
     flex-direction: row;
-    font-size: 16px;
     gap: 12px;
+  }
+
+  .nav__link {
+    font-size: 16px;
+    padding: 4px;
+    margin-right: 0;
+    width: auto;
+    top: 0;
+  }
+
+  .btn__menu {
+    display: none;
   }
 
   .movie {
